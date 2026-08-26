@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday ANUSHKA ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(to right, #ff758c, #ff7eb3);
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Main Container */
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Title Glow */
+        h1 {
+            font-size: 36px;
+            animation: glow 2s infinite alternate;
+            margin: 0;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px white;
+            }
+
+            to {
+                text-shadow: 0 0 30px gold;
+            }
+        }
+
+        /* Heart */
+        .heart {
+            font-size: 30px;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        /* Typing Text */
+        #typing-text {
+            font-size: 17px;
+            min-height: 55px;
+            border-right: 2px solid white;
+            padding-right: 4px;
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 20px;
+            background: white;
+            color: #ff4e50;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff4e50;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Slideshow */
+        .slideshow {
+            position: relative;
+            width: 240px;
+            height: 280px;
+            margin-top: 5px;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1.5s;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        /* Popup Background */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* Popup Content */
+        .popup-content {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 15px;
+            width: 280px;
+            max-width: 80%;
+            animation: fade 0.4s;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .popup-content h2 {
+            color: #ff4e50;
+            margin-top: 0;
+        }
+
+        .popup-content p {
+            line-height: 1.6;
+        }
+
+        @keyframes fade {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Close Button */
+        .close {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background: #ff4e50;
+            color: white;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .close:hover {
+            background: #d9363e;
+        }
+
+        /* Falling Hearts */
+        .falling-heart {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            #typing-text {
+                font-size: 15px;
+            }
+
+            .slideshow {
+                width: 200px;
+                height: 230px;
+            }
+
+            button {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Birthday Heading -->
+        <h1>🎉 Happy Birthday ANUSHKA 🎉</h1>
+
+        <!-- Beating Heart -->
+        <div class="heart">❤️</div>
+
+        <!-- Typing Message -->
+        <div id="typing-text"></div>
+
+        <!-- Music Button -->
+        <button onclick="playMusic()">
+            Play Music 🎵
+        </button>
+
+        <!-- Love Letter Button -->
+        <button onclick="openPopup()">
+            Read My Letter 💌
+        </button>
+
+        <!-- Photo Slideshow -->
+        <div class="slideshow">
+
+            <img
+                src="WhatsApp Image 2026-08-26 at 10.39.03 PM.jpeg"
+                class="slide active"
+                alt="Memory 1"
+            >
+
+            <img
+                src="WhatsApp Image 2026-08-26 at 10.39.07 PM.jpeg"
+                class="slide"
+                alt="Memory 2"
+            >
+
+            <img
+                src="WhatsApp Image 2026-08-26 at 10.39.08 PM.jpeg"
+                class="slide"
+                alt="Memory 3"
+            >
+
+            <img
+                src="WhatsApp Image 2026-08-26 at 10.39.10 PM (1).jpeg"
+                class="slide"
+                alt="Memory 4"
+            >
+
+            <img
+                src="WhatsApp Image 2026-08-26 at 10.39.10 PM.jpeg"
+                class="slide"
+                alt="Memory 5"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- Love Letter Popup -->
+    <div class="popup" id="popup">
+
+        <div class="popup-content">
+
+            <h2>💖 My Love Letter 💖</h2>
+
+            <p>
+                My dearest LOVE,
+                <br><br>
+
+                You are my happiness, my peace, and my biggest blessing 💕
+                <br>
+
+                Every moment with you feels magical ✨
+                <br><br>
+
+                I promise to always love you and stand by your side ❤️
+                <br><br>
+
+                Happy Birthday, my love 🎂
+            </p>
+
+            <button class="close" onclick="closePopup()">
+                Close
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Music -->
+    <audio id="music" src="music.mp3"></audio>
+
+
+    <script>
+
+        /* =========================
+           MUSIC
+        ========================= */
+
+        function playMusic() {
+
+            const music = document.getElementById("music");
+
+            music.play().catch(function(error) {
+
+                console.log("Music could not be played:", error);
+
+            });
+
+        }
+
+
+        /* =========================
+           TYPING ANIMATION
+        ========================= */
+
+        const text =
+            "You are the most beautiful part of my life 💖\n" +
+            "I feel so lucky to have you 🥰\n" +
+            "Happy Birthday my love 🎂✨";
+
+        let index = 0;
+
+        function typeEffect() {
+
+            const typingElement =
+                document.getElementById("typing-text");
+
+            if (index < text.length) {
+
+                if (text.charAt(index) === "\n") {
+
+                    typingElement.innerHTML += "<br>";
+
+                } else {
+
+                    typingElement.innerHTML +=
+                        text.charAt(index);
+
+                }
+
+                index++;
+
+                setTimeout(typeEffect, 50);
+            }
+        }
+
+
+        /* =========================
+           LOVE LETTER POPUP
+        ========================= */
+
+        function openPopup() {
+
+            document.getElementById("popup").style.display = "flex";
+
+        }
+
+        function closePopup() {
+
+            document.getElementById("popup").style.display = "none";
+
+        }
+
+
+        /* =========================
+           PHOTO SLIDESHOW
+        ========================= */
+
+        const slides =
+            document.querySelectorAll(".slide");
+
+        let currentSlide = 0;
+
+        setInterval(function() {
+
+            slides[currentSlide].classList.remove("active");
+
+            currentSlide =
+                (currentSlide + 1) % slides.length;
+
+            slides[currentSlide].classList.add("active");
+
+        }, 2500);
+
+
+        /* =========================
+           FALLING HEARTS
+        ========================= */
+
+        setInterval(function() {
+
+            const heart =
+                document.createElement("span");
+
+            heart.innerHTML = "❤️";
+
+            heart.classList.add("falling-heart");
+
+            heart.style.left =
+                Math.random() * 100 + "vw";
+
+            heart.style.fontSize =
+                (Math.random() * 10 + 15) + "px";
+
+            heart.style.animationDuration =
+                (Math.random() * 3 + 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(function() {
+
+                heart.remove();
+
+            }, 6000);
+
+        }, 300);
+
+
+        /* =========================
+           START TYPING
+        ========================= */
+
+        window.onload = function() {
+
+            typeEffect();
+
+        };
+
+    </script>
+
+</body>
+</html>
